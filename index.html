@@ -9,9 +9,9 @@
   :root { color-scheme: dark; --bg:#101014; --panel:#19191f; --muted:#a4a4b2; --text:#f6f5f7; --lime:#c7ff4a; --pink:#ff668a; }
   * { box-sizing:border-box; }
   body { margin:0; min-height:100vh; font-family:Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif; color:var(--text); background:radial-gradient(ellipse at 50% -15%, #33354a 0%, #171720 42%, var(--bg) 75%); display:grid; place-items:center; padding:28px 16px; }
-  .layout { width:min(1120px,100%); display:grid; grid-template-columns:minmax(0,1fr) 230px; gap:22px; align-items:start; }
+  .layout { width:min(1220px,100%); display:grid; grid-template-columns:minmax(0,1fr) 230px; gap:22px; align-items:start; }
   main { width:100%; text-align:center; }
-  .calendar { position:sticky; top:22px; margin-top:12px; padding:18px; border:1px solid #ffffff17; border-radius:18px; background:linear-gradient(145deg,#22222b,#17171d); box-shadow:0 14px 40px #0003; text-align:left; }
+  .calendar { width:100%; margin:0; padding:16px; border:1px solid #ffffff17; border-radius:18px; background:linear-gradient(145deg,#22222b,#17171d); box-shadow:0 14px 40px #0003; text-align:left; }
   .cal-head { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:15px; }
   .cal-title { font-size:.9rem; font-weight:800; }
   .cal-nav { display:flex; gap:5px; }
@@ -45,20 +45,80 @@
   button:hover { transform:translateY(-2px); filter:brightness(1.08); }
   .primary { background:var(--lime); color:#15170e; }
   .secondary { background:#ffffff12; color:var(--text); border:1px solid #ffffff20; }
-  .progress-wrap { margin:18px 0 0; padding:16px 12px 18px; text-align:center; border:1px solid #ffffff17; border-radius:18px; background:linear-gradient(145deg,#22222b,#17171d); box-shadow:0 14px 40px #0003; }
+  .progress-wrap { width:100%; margin:0; padding:16px 6px 18px; text-align:center; border:1px solid #ffffff17; border-radius:18px; background:linear-gradient(145deg,#22222b,#17171d); box-shadow:0 14px 40px #0003; }
   .progress-head { display:flex; justify-content:center; color:var(--muted); font-size:.78rem; margin-bottom:13px; }
-  .progress-ring { width:142px; height:142px; display:block; margin:0 auto; overflow:visible; }
+  .progress-ring { width:126px; height:126px; display:block; margin:0 auto; overflow:visible; }
   .progress-ring-track { fill:none; stroke:#ffffff19; stroke-width:9; }
-  .progress-ring-track-glow { fill:none; stroke:#ffffff0a; stroke-width:16; stroke-dasharray:4 5; transform-origin:50% 50%; animation:ringOrbit 18s linear infinite; }
-  .progress-ring-fill { fill:none; stroke:url(#progressGradient); stroke-width:9; stroke-linecap:round; stroke-dasharray:326.726; stroke-dashoffset:326.726; transform:rotate(-90deg); transform-origin:50% 50%; transition:stroke-dashoffset 1s cubic-bezier(.22,.8,.25,1); filter:drop-shadow(0 0 5px #c7ff4a88); animation:ringPulse 2.6s ease-in-out infinite; }
+  .progress-ring-track-glow { fill:none; stroke:#ffffff0a; stroke-width:16; stroke-dasharray:4 5; }
+  .progress-ring-fill { fill:none; stroke:url(#progressGradient); stroke-width:9; stroke-linecap:round; stroke-dasharray:326.726; stroke-dashoffset:326.726; transform:rotate(-90deg); transform-origin:50% 50%; transition:stroke-dashoffset .6s ease; filter:drop-shadow(0 0 3px #c7ff4a55); }
   .progress-center { fill:var(--text); font-size:23px; font-weight:850; text-anchor:middle; dominant-baseline:middle; font-variant-numeric:tabular-nums; }
   .progress-caption { color:var(--muted); font-size:.68rem; margin:8px 0 0; }
-  @keyframes ringOrbit { to { transform:rotate(360deg); } }
-  @keyframes ringPulse { 0%,100% { filter:drop-shadow(0 0 4px #c7ff4a66); } 50% { filter:drop-shadow(0 0 10px #c7ff4acc); } }
   footer { color:#777783; font-size:.75rem; line-height:1.7; margin:32px 0 0; }
   footer strong { color:#b9b9c4; }
-  @media(max-width:760px){ .layout{grid-template-columns:1fr;max-width:760px}.calendar{position:static;order:2;margin:22px auto 0;width:min(100%,320px)} }
   @media(max-width:520px){ .countdown{gap:10px}.unit{border-radius:13px}.label{font-size:.6rem;letter-spacing:.1em}.message{border-radius:16px} }
+
+  .live-clock { width:100%; margin:0; padding:16px; border:1px solid #ffffff17; border-radius:18px; background:linear-gradient(145deg,#22222b,#17171d); box-shadow:0 14px 40px #0003; text-align:center; }
+  .live-clock-title { color:var(--muted); font-size:.68rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; margin-bottom:10px; }
+  .clock-digital { font-size:1.55rem; font-weight:850; font-variant-numeric:tabular-nums; letter-spacing:.015em; margin:8px 0 13px; color:var(--text); white-space:nowrap; } 50%{text-shadow:0 0 22px #c7ff4a99} }
+  .timezone-select {
+    display:block; width:100%; min-width:0; min-height:38px;
+    border:1px solid #ffffff20; border-radius:9px;
+    padding:9px 34px 9px 11px;
+    background-color:#242630; color:#f4f4f6;
+    color-scheme:dark; appearance:none; -webkit-appearance:none;
+    font:inherit; font-size:.72rem; line-height:1.25;
+    cursor:pointer; outline:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='m2 4 4 4 4-4' fill='none' stroke='%23c7ff4a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 12px center;
+    transition:border-color .18s ease, background-color .18s ease;
+  }
+  .timezone-select:hover { border-color:#c7ff4a66; background-color:#292c36; }
+  .timezone-select:focus-visible { border-color:var(--lime); box-shadow:0 0 0 3px #c7ff4a22; }
+  .timezone-select option { background:#20222a; color:#f4f4f6; }
+  .side-panel { display:flex; flex-direction:column; gap:12px; width:100%; align-items:stretch; }
+  @media(max-width:820px){ .layout{grid-template-columns:1fr;max-width:760px}.side-panel{width:min(100%,520px);margin:22px auto 0} }
+  @media(max-width:520px){ .countdown{gap:10px}.unit{border-radius:13px}.label{font-size:.6rem;letter-spacing:.1em}.message{border-radius:16px} }.calendar{grid-column:1;grid-row:1}.progress-wrap{grid-column:1;grid-row:2}.live-clock{grid-column:1;grid-row:3}.countdown{gap:10px}.unit{border-radius:13px}.label{font-size:.6rem;letter-spacing:.1em}.message{border-radius:16px} }
+
+  .live-clock .timezone-control { position:relative; width:100%; margin:0 auto; }
+  .live-clock select.timezone-select,
+  .live-clock select.timezone-select:focus,
+  .live-clock select.timezone-select:hover {
+    display:block!important; width:100%!important; box-sizing:border-box!important;
+    background-color:#242630!important; color:#f4f4f6!important;
+    border:1px solid rgba(255,255,255,.16)!important; border-radius:9px!important;
+    padding:9px 38px 9px 12px!important; min-height:40px!important;
+    color-scheme:dark!important; appearance:none!important; -webkit-appearance:none!important;
+    box-shadow:none!important; outline:none!important; font:inherit!important; font-size:.74rem!important;
+    cursor:pointer!important;
+
+  }
+  .live-clock select.timezone-select:focus { border-color:var(--lime)!important; }
+  .live-clock select.timezone-select option { background:#20222a!important; color:#f4f4f6!important; }
+
+  .live-clock .timezone-control {
+    position:relative!important;
+    display:block!important;
+    width:100%!important;
+    max-width:100%!important;
+    box-sizing:border-box!important;
+    isolation:isolate;
+  }
+  .live-clock .timezone-control::after {
+    content:"";
+    position:absolute;
+    z-index:3;
+    right:14px;
+    top:50%;
+    width:8px;
+    height:8px;
+    border-right:2px solid #c7ff4a;
+    border-bottom:2px solid #c7ff4a;
+    transform:translateY(-70%) rotate(45deg);
+    pointer-events:none;
+  }
+  .live-clock .timezone-control:focus-within::after {
+    transform:translateY(-20%) rotate(225deg);
+  }
 </style>
 </head>
 <body>
@@ -90,6 +150,264 @@
     The clock keeps moving. Whether you do is apparently still under review.
   </footer>
 </main>
+<div class="side-panel">
+<section class="live-clock" aria-label="Live digital clock">
+  <div class="live-clock-title">LOCAL TIME</div>
+  <div class="clock-digital" id="digitalClock">12:00:00 PM</div>
+  <div class="timezone-control">
+    <select class="timezone-select" id="timezoneSelect" aria-label="Choose country and time zone" style="appearance:none!important;-webkit-appearance:none!important;background:#242630!important;color:#f4f4f6!important;border:1px solid rgba(255,255,255,.16)!important;border-radius:9px!important;width:100%!important;min-height:40px!important;padding:9px 38px 9px 12px!important;color-scheme:dark!important;font:inherit!important;font-size:.74rem!important;">
+      <option value="Asia/Kabul">Afghanistan — Kabul</option>
+      <option value="Europe/Tirane">Albania — Tirane</option>
+      <option value="Africa/Algiers">Algeria — Algiers</option>
+      <option value="Pacific/Pago_Pago">American Samoa — Pago Pago</option>
+      <option value="Europe/Andorra">Andorra — Andorra</option>
+      <option value="Africa/Luanda">Angola — Luanda</option>
+      <option value="America/Anguilla">Anguilla — Anguilla</option>
+      <option value="Antarctica/McMurdo">Antarctica — McMurdo</option>
+      <option value="America/Antigua">Antigua and Barbuda — Antigua</option>
+      <option value="America/Argentina/Buenos_Aires">Argentina — Buenos Aires</option>
+      <option value="Asia/Yerevan">Armenia — Yerevan</option>
+      <option value="America/Aruba">Aruba — Aruba</option>
+      <option value="Australia/Lord_Howe">Australia — Lord Howe</option>
+      <option value="Europe/Vienna">Austria — Vienna</option>
+      <option value="Asia/Baku">Azerbaijan — Baku</option>
+      <option value="America/Nassau">Bahamas — Nassau</option>
+      <option value="Asia/Bahrain">Bahrain — Bahrain</option>
+      <option value="Asia/Dhaka">Bangladesh — Dhaka</option>
+      <option value="America/Barbados">Barbados — Barbados</option>
+      <option value="Europe/Minsk">Belarus — Minsk</option>
+      <option value="Europe/Brussels">Belgium — Brussels</option>
+      <option value="America/Belize">Belize — Belize</option>
+      <option value="Africa/Porto-Novo">Benin — Porto-Novo</option>
+      <option value="Atlantic/Bermuda">Bermuda — Bermuda</option>
+      <option value="Asia/Thimphu">Bhutan — Thimphu</option>
+      <option value="America/La_Paz">Bolivia, Plurinational State of — La Paz</option>
+      <option value="America/Kralendijk">Bonaire, Sint Eustatius and Saba — Kralendijk</option>
+      <option value="Europe/Sarajevo">Bosnia and Herzegovina — Sarajevo</option>
+      <option value="Africa/Gaborone">Botswana — Gaborone</option>
+      <option value="UTC">Bouvet Island — UTC</option>
+      <option value="America/Noronha">Brazil — Noronha</option>
+      <option value="Indian/Chagos">British Indian Ocean Territory — Chagos</option>
+      <option value="Asia/Brunei">Brunei Darussalam — Brunei</option>
+      <option value="Europe/Sofia">Bulgaria — Sofia</option>
+      <option value="Africa/Ouagadougou">Burkina Faso — Ouagadougou</option>
+      <option value="Africa/Bujumbura">Burundi — Bujumbura</option>
+      <option value="Atlantic/Cape_Verde">Cabo Verde — Cape Verde</option>
+      <option value="Asia/Phnom_Penh">Cambodia — Phnom Penh</option>
+      <option value="Africa/Douala">Cameroon — Douala</option>
+      <option value="America/St_Johns">Canada — St Johns</option>
+      <option value="America/Cayman">Cayman Islands — Cayman</option>
+      <option value="Africa/Bangui">Central African Republic — Bangui</option>
+      <option value="Africa/Ndjamena">Chad — Ndjamena</option>
+      <option value="America/Santiago">Chile — Santiago</option>
+      <option value="Asia/Shanghai">China — Shanghai</option>
+      <option value="Indian/Christmas">Christmas Island — Christmas</option>
+      <option value="Indian/Cocos">Cocos (Keeling) Islands — Cocos</option>
+      <option value="America/Bogota">Colombia — Bogota</option>
+      <option value="Indian/Comoro">Comoros — Comoro</option>
+      <option value="Africa/Brazzaville">Congo — Brazzaville</option>
+      <option value="Africa/Kinshasa">Congo, The Democratic Republic of the — Kinshasa</option>
+      <option value="Pacific/Rarotonga">Cook Islands — Rarotonga</option>
+      <option value="America/Costa_Rica">Costa Rica — Costa Rica</option>
+      <option value="Europe/Zagreb">Croatia — Zagreb</option>
+      <option value="America/Havana">Cuba — Havana</option>
+      <option value="America/Curacao">Curaçao — Curacao</option>
+      <option value="Asia/Nicosia">Cyprus — Nicosia</option>
+      <option value="Europe/Prague">Czechia — Prague</option>
+      <option value="Africa/Abidjan">Côte d'Ivoire — Abidjan</option>
+      <option value="Europe/Copenhagen">Denmark — Copenhagen</option>
+      <option value="Africa/Djibouti">Djibouti — Djibouti</option>
+      <option value="America/Dominica">Dominica — Dominica</option>
+      <option value="America/Santo_Domingo">Dominican Republic — Santo Domingo</option>
+      <option value="America/Guayaquil">Ecuador — Guayaquil</option>
+      <option value="Africa/Cairo">Egypt — Cairo</option>
+      <option value="America/El_Salvador">El Salvador — El Salvador</option>
+      <option value="Africa/Malabo">Equatorial Guinea — Malabo</option>
+      <option value="Africa/Asmara">Eritrea — Asmara</option>
+      <option value="Europe/Tallinn">Estonia — Tallinn</option>
+      <option value="Africa/Mbabane">Eswatini — Mbabane</option>
+      <option value="Africa/Addis_Ababa">Ethiopia — Addis Ababa</option>
+      <option value="Atlantic/Stanley">Falkland Islands (Malvinas) — Stanley</option>
+      <option value="Atlantic/Faroe">Faroe Islands — Faroe</option>
+      <option value="Pacific/Fiji">Fiji — Fiji</option>
+      <option value="Europe/Helsinki">Finland — Helsinki</option>
+      <option value="Europe/Paris">France — Paris</option>
+      <option value="America/Cayenne">French Guiana — Cayenne</option>
+      <option value="Pacific/Tahiti">French Polynesia — Tahiti</option>
+      <option value="Indian/Kerguelen">French Southern Territories — Kerguelen</option>
+      <option value="Africa/Libreville">Gabon — Libreville</option>
+      <option value="Africa/Banjul">Gambia — Banjul</option>
+      <option value="Asia/Tbilisi">Georgia — Tbilisi</option>
+      <option value="Europe/Berlin">Germany — Berlin</option>
+      <option value="Africa/Accra">Ghana — Accra</option>
+      <option value="Europe/Gibraltar">Gibraltar — Gibraltar</option>
+      <option value="Europe/Athens">Greece — Athens</option>
+      <option value="America/Nuuk">Greenland — Nuuk</option>
+      <option value="America/Grenada">Grenada — Grenada</option>
+      <option value="America/Guadeloupe">Guadeloupe — Guadeloupe</option>
+      <option value="Pacific/Guam">Guam — Guam</option>
+      <option value="America/Guatemala">Guatemala — Guatemala</option>
+      <option value="Europe/Guernsey">Guernsey — Guernsey</option>
+      <option value="Africa/Conakry">Guinea — Conakry</option>
+      <option value="Africa/Bissau">Guinea-Bissau — Bissau</option>
+      <option value="America/Guyana">Guyana — Guyana</option>
+      <option value="America/Port-au-Prince">Haiti — Port-au-Prince</option>
+      <option value="UTC">Heard Island and McDonald Islands — UTC</option>
+      <option value="Europe/Vatican">Holy See (Vatican City State) — Vatican</option>
+      <option value="America/Tegucigalpa">Honduras — Tegucigalpa</option>
+      <option value="Asia/Hong_Kong">Hong Kong — Hong Kong</option>
+      <option value="Europe/Budapest">Hungary — Budapest</option>
+      <option value="Atlantic/Reykjavik">Iceland — Reykjavik</option>
+      <option value="Asia/Kolkata" selected>India — New Delhi</option>
+      <option value="Asia/Jakarta">Indonesia — Jakarta</option>
+      <option value="Asia/Tehran">Iran, Islamic Republic of — Tehran</option>
+      <option value="Asia/Baghdad">Iraq — Baghdad</option>
+      <option value="Europe/Dublin">Ireland — Dublin</option>
+      <option value="Europe/Isle_of_Man">Isle of Man — Isle of Man</option>
+      <option value="Asia/Jerusalem">Israel — Jerusalem</option>
+      <option value="Europe/Rome">Italy — Rome</option>
+      <option value="America/Jamaica">Jamaica — Jamaica</option>
+      <option value="Asia/Tokyo">Japan — Tokyo</option>
+      <option value="Europe/Jersey">Jersey — Jersey</option>
+      <option value="Asia/Amman">Jordan — Amman</option>
+      <option value="Asia/Almaty">Kazakhstan — Almaty</option>
+      <option value="Africa/Nairobi">Kenya — Nairobi</option>
+      <option value="Pacific/Tarawa">Kiribati — Tarawa</option>
+      <option value="Asia/Pyongyang">Korea, Democratic People's Republic of — Pyongyang</option>
+      <option value="Asia/Seoul">Korea, Republic of — Seoul</option>
+      <option value="Asia/Kuwait">Kuwait — Kuwait</option>
+      <option value="Asia/Bishkek">Kyrgyzstan — Bishkek</option>
+      <option value="Asia/Vientiane">Lao People's Democratic Republic — Vientiane</option>
+      <option value="Europe/Riga">Latvia — Riga</option>
+      <option value="Asia/Beirut">Lebanon — Beirut</option>
+      <option value="Africa/Maseru">Lesotho — Maseru</option>
+      <option value="Africa/Monrovia">Liberia — Monrovia</option>
+      <option value="Africa/Tripoli">Libya — Tripoli</option>
+      <option value="Europe/Vaduz">Liechtenstein — Vaduz</option>
+      <option value="Europe/Vilnius">Lithuania — Vilnius</option>
+      <option value="Europe/Luxembourg">Luxembourg — Luxembourg</option>
+      <option value="Asia/Macau">Macao — Macau</option>
+      <option value="Indian/Antananarivo">Madagascar — Antananarivo</option>
+      <option value="Africa/Blantyre">Malawi — Blantyre</option>
+      <option value="Asia/Kuala_Lumpur">Malaysia — Kuala Lumpur</option>
+      <option value="Indian/Maldives">Maldives — Maldives</option>
+      <option value="Africa/Bamako">Mali — Bamako</option>
+      <option value="Europe/Malta">Malta — Malta</option>
+      <option value="Pacific/Majuro">Marshall Islands — Majuro</option>
+      <option value="America/Martinique">Martinique — Martinique</option>
+      <option value="Africa/Nouakchott">Mauritania — Nouakchott</option>
+      <option value="Indian/Mauritius">Mauritius — Mauritius</option>
+      <option value="Indian/Mayotte">Mayotte — Mayotte</option>
+      <option value="America/Mexico_City">Mexico — Mexico City</option>
+      <option value="Pacific/Chuuk">Micronesia, Federated States of — Chuuk</option>
+      <option value="Europe/Chisinau">Moldova, Republic of — Chisinau</option>
+      <option value="Europe/Monaco">Monaco — Monaco</option>
+      <option value="Asia/Ulaanbaatar">Mongolia — Ulaanbaatar</option>
+      <option value="Europe/Podgorica">Montenegro — Podgorica</option>
+      <option value="America/Montserrat">Montserrat — Montserrat</option>
+      <option value="Africa/Casablanca">Morocco — Casablanca</option>
+      <option value="Africa/Maputo">Mozambique — Maputo</option>
+      <option value="Asia/Yangon">Myanmar — Yangon</option>
+      <option value="Africa/Windhoek">Namibia — Windhoek</option>
+      <option value="Pacific/Nauru">Nauru — Nauru</option>
+      <option value="Asia/Kathmandu">Nepal — Kathmandu</option>
+      <option value="Europe/Amsterdam">Netherlands — Amsterdam</option>
+      <option value="Pacific/Noumea">New Caledonia — Noumea</option>
+      <option value="Pacific/Auckland">New Zealand — Auckland</option>
+      <option value="America/Managua">Nicaragua — Managua</option>
+      <option value="Africa/Niamey">Niger — Niamey</option>
+      <option value="Africa/Lagos">Nigeria — Lagos</option>
+      <option value="Pacific/Niue">Niue — Niue</option>
+      <option value="Pacific/Norfolk">Norfolk Island — Norfolk</option>
+      <option value="Europe/Skopje">North Macedonia — Skopje</option>
+      <option value="Pacific/Saipan">Northern Mariana Islands — Saipan</option>
+      <option value="Europe/Oslo">Norway — Oslo</option>
+      <option value="Asia/Muscat">Oman — Muscat</option>
+      <option value="Asia/Karachi">Pakistan — Karachi</option>
+      <option value="Pacific/Palau">Palau — Palau</option>
+      <option value="Asia/Gaza">Palestine, State of — Gaza</option>
+      <option value="America/Panama">Panama — Panama</option>
+      <option value="Pacific/Port_Moresby">Papua New Guinea — Port Moresby</option>
+      <option value="America/Asuncion">Paraguay — Asuncion</option>
+      <option value="America/Lima">Peru — Lima</option>
+      <option value="Asia/Manila">Philippines — Manila</option>
+      <option value="Pacific/Pitcairn">Pitcairn — Pitcairn</option>
+      <option value="Europe/Warsaw">Poland — Warsaw</option>
+      <option value="Europe/Lisbon">Portugal — Lisbon</option>
+      <option value="America/Puerto_Rico">Puerto Rico — Puerto Rico</option>
+      <option value="Asia/Qatar">Qatar — Qatar</option>
+      <option value="Europe/Bucharest">Romania — Bucharest</option>
+      <option value="Europe/Kaliningrad">Russian Federation — Kaliningrad</option>
+      <option value="Africa/Kigali">Rwanda — Kigali</option>
+      <option value="Indian/Reunion">Réunion — Reunion</option>
+      <option value="America/St_Barthelemy">Saint Barthélemy — St Barthelemy</option>
+      <option value="Atlantic/St_Helena">Saint Helena, Ascension and Tristan da Cunha — St Helena</option>
+      <option value="America/St_Kitts">Saint Kitts and Nevis — St Kitts</option>
+      <option value="America/St_Lucia">Saint Lucia — St Lucia</option>
+      <option value="America/Marigot">Saint Martin (French part) — Marigot</option>
+      <option value="America/Miquelon">Saint Pierre and Miquelon — Miquelon</option>
+      <option value="America/St_Vincent">Saint Vincent and the Grenadines — St Vincent</option>
+      <option value="Pacific/Apia">Samoa — Apia</option>
+      <option value="Europe/San_Marino">San Marino — San Marino</option>
+      <option value="Africa/Sao_Tome">Sao Tome and Principe — Sao Tome</option>
+      <option value="Asia/Riyadh">Saudi Arabia — Riyadh</option>
+      <option value="Africa/Dakar">Senegal — Dakar</option>
+      <option value="Europe/Belgrade">Serbia — Belgrade</option>
+      <option value="Indian/Mahe">Seychelles — Mahe</option>
+      <option value="Africa/Freetown">Sierra Leone — Freetown</option>
+      <option value="Asia/Singapore">Singapore — Singapore</option>
+      <option value="America/Lower_Princes">Sint Maarten (Dutch part) — Lower Princes</option>
+      <option value="Europe/Bratislava">Slovakia — Bratislava</option>
+      <option value="Europe/Ljubljana">Slovenia — Ljubljana</option>
+      <option value="Pacific/Guadalcanal">Solomon Islands — Guadalcanal</option>
+      <option value="Africa/Mogadishu">Somalia — Mogadishu</option>
+      <option value="Africa/Johannesburg">South Africa — Johannesburg</option>
+      <option value="Atlantic/South_Georgia">South Georgia and the South Sandwich Islands — South Georgia</option>
+      <option value="Africa/Juba">South Sudan — Juba</option>
+      <option value="Europe/Madrid">Spain — Madrid</option>
+      <option value="Asia/Colombo">Sri Lanka — Colombo</option>
+      <option value="Africa/Khartoum">Sudan — Khartoum</option>
+      <option value="America/Paramaribo">Suriname — Paramaribo</option>
+      <option value="Arctic/Longyearbyen">Svalbard and Jan Mayen — Longyearbyen</option>
+      <option value="Europe/Stockholm">Sweden — Stockholm</option>
+      <option value="Europe/Zurich">Switzerland — Zurich</option>
+      <option value="Asia/Damascus">Syrian Arab Republic — Damascus</option>
+      <option value="Asia/Taipei">Taiwan, Province of China — Taipei</option>
+      <option value="Asia/Dushanbe">Tajikistan — Dushanbe</option>
+      <option value="Africa/Dar_es_Salaam">Tanzania, United Republic of — Dar es Salaam</option>
+      <option value="Asia/Bangkok">Thailand — Bangkok</option>
+      <option value="Asia/Dili">Timor-Leste — Dili</option>
+      <option value="Africa/Lome">Togo — Lome</option>
+      <option value="Pacific/Fakaofo">Tokelau — Fakaofo</option>
+      <option value="Pacific/Tongatapu">Tonga — Tongatapu</option>
+      <option value="America/Port_of_Spain">Trinidad and Tobago — Port of Spain</option>
+      <option value="Africa/Tunis">Tunisia — Tunis</option>
+      <option value="Asia/Ashgabat">Turkmenistan — Ashgabat</option>
+      <option value="America/Grand_Turk">Turks and Caicos Islands — Grand Turk</option>
+      <option value="Pacific/Funafuti">Tuvalu — Funafuti</option>
+      <option value="Europe/Istanbul">Türkiye — Istanbul</option>
+      <option value="Africa/Kampala">Uganda — Kampala</option>
+      <option value="Europe/Simferopol">Ukraine — Simferopol</option>
+      <option value="Asia/Dubai">United Arab Emirates — Dubai</option>
+      <option value="Europe/London">United Kingdom — London</option>
+      <option value="America/New_York">United States — New York</option>
+      <option value="Pacific/Midway">United States Minor Outlying Islands — Midway</option>
+      <option value="America/Montevideo">Uruguay — Montevideo</option>
+      <option value="Asia/Samarkand">Uzbekistan — Samarkand</option>
+      <option value="Pacific/Efate">Vanuatu — Efate</option>
+      <option value="America/Caracas">Venezuela, Bolivarian Republic of — Caracas</option>
+      <option value="Asia/Ho_Chi_Minh">Viet Nam — Ho Chi Minh</option>
+      <option value="America/Tortola">Virgin Islands, British — Tortola</option>
+      <option value="America/St_Thomas">Virgin Islands, U.S. — St Thomas</option>
+      <option value="Pacific/Wallis">Wallis and Futuna — Wallis</option>
+      <option value="Africa/El_Aaiun">Western Sahara — El Aaiun</option>
+      <option value="Asia/Aden">Yemen — Aden</option>
+      <option value="Africa/Lusaka">Zambia — Lusaka</option>
+      <option value="Africa/Harare">Zimbabwe — Harare</option>
+      <option value="Europe/Mariehamn">Åland Islands — Mariehamn</option>
+    </select>
+  </div>
+</section>
 <aside class="calendar" aria-label="Mini calendar">
   <div class="cal-head">
     <div class="cal-title" id="calTitle">January 2027</div>
@@ -97,7 +415,9 @@
   </div>
   <div class="calendar-grid" id="calendarGrid"></div>
   <p class="calendar-note">One day at a time. Try not to waste all seven.</p>
-  <div class="progress-wrap" aria-label="2027 year progress">
+
+</aside>
+<div class="progress-wrap" aria-label="2027 year progress">
     <div class="progress-head">2027 YEAR PROGRESS</div>
     <svg class="progress-ring" viewBox="0 0 120 120" role="img" aria-label="Circular year progress">
       <defs>
@@ -114,7 +434,7 @@
     </svg>
     <p class="progress-caption">Every day counts. No excuses.</p>
   </div>
-</aside>
+</div>
 </div>
 <script>
   // Countdown uses India Standard Time (UTC+05:30), independent of device timezone.
@@ -209,6 +529,22 @@
     soundEnabled=!soundEnabled; $('soundBtn').textContent=soundEnabled?'♫ Sound on':'♫ Sound off';
     $('soundBtn').setAttribute('aria-pressed',String(soundEnabled)); if(soundEnabled) playTick();
   });
+
+  // Minimal live digital clock with a country-based time-zone selector.
+  let clockZone='Asia/Kolkata';
+  function updateLiveClock(){
+    const now=new Date();
+    $('digitalClock').textContent=new Intl.DateTimeFormat('en-US',{
+      timeZone:clockZone,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true
+    }).format(now);
+  }
+  $('timezoneSelect').addEventListener('change',e=>{
+    clockZone=e.target.value;
+    updateLiveClock();
+  });
+  updateLiveClock();
+  setInterval(updateLiveClock,1000);
+
   // Interactive mini calendar; today's date is highlighted.
   let calendarMonth=new Date(); calendarMonth.setDate(1);
   const monthNames=['January','February','March','April','May','June','July','August','September','October','November','December'];
