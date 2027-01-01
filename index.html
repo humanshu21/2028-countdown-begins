@@ -45,13 +45,16 @@
   button:hover { transform:translateY(-2px); filter:brightness(1.08); }
   .primary { background:var(--lime); color:#15170e; }
   .secondary { background:#ffffff12; color:var(--text); border:1px solid #ffffff20; }
-  .progress-wrap { max-width:760px; margin:28px auto 0; text-align:left; }
-  .progress-head { display:flex; justify-content:space-between; color:var(--muted); font-size:.78rem; margin-bottom:9px; }
-  .track { height:7px; background:#ffffff15; border-radius:99px; overflow:hidden; }
-  #progress { position:relative; height:100%; width:0; background:linear-gradient(90deg,var(--lime),#78e7b3,var(--lime)); background-size:200% 100%; border-radius:99px; transition:width .8s cubic-bezier(.22,.8,.25,1); animation:progressGlow 2.4s linear infinite; box-shadow:0 0 12px #c7ff4a66; }
-  #progress:after { content:""; position:absolute; inset:0; background:linear-gradient(110deg,transparent 20%,#ffffff80 48%,transparent 75%); transform:translateX(-100%); animation:progressShine 2.2s ease-in-out infinite; }
-  @keyframes progressGlow { to { background-position:200% 0; } }
-  @keyframes progressShine { to { transform:translateX(100%); } }
+  .progress-wrap { margin:18px 0 0; padding:16px 12px 18px; text-align:center; border:1px solid #ffffff17; border-radius:18px; background:linear-gradient(145deg,#22222b,#17171d); box-shadow:0 14px 40px #0003; }
+  .progress-head { display:flex; justify-content:center; color:var(--muted); font-size:.78rem; margin-bottom:13px; }
+  .progress-ring { width:142px; height:142px; display:block; margin:0 auto; overflow:visible; }
+  .progress-ring-track { fill:none; stroke:#ffffff19; stroke-width:9; }
+  .progress-ring-track-glow { fill:none; stroke:#ffffff0a; stroke-width:16; stroke-dasharray:4 5; transform-origin:50% 50%; animation:ringOrbit 18s linear infinite; }
+  .progress-ring-fill { fill:none; stroke:url(#progressGradient); stroke-width:9; stroke-linecap:round; stroke-dasharray:326.726; stroke-dashoffset:326.726; transform:rotate(-90deg); transform-origin:50% 50%; transition:stroke-dashoffset 1s cubic-bezier(.22,.8,.25,1); filter:drop-shadow(0 0 5px #c7ff4a88); animation:ringPulse 2.6s ease-in-out infinite; }
+  .progress-center { fill:var(--text); font-size:23px; font-weight:850; text-anchor:middle; dominant-baseline:middle; font-variant-numeric:tabular-nums; }
+  .progress-caption { color:var(--muted); font-size:.68rem; margin:8px 0 0; }
+  @keyframes ringOrbit { to { transform:rotate(360deg); } }
+  @keyframes ringPulse { 0%,100% { filter:drop-shadow(0 0 4px #c7ff4a66); } 50% { filter:drop-shadow(0 0 10px #c7ff4acc); } }
   footer { color:#777783; font-size:.75rem; line-height:1.7; margin:32px 0 0; }
   footer strong { color:#b9b9c4; }
   @media(max-width:760px){ .layout{grid-template-columns:1fr;max-width:760px}.calendar{position:static;order:2;margin:22px auto 0;width:min(100%,320px)} }
@@ -82,11 +85,6 @@
     </div>
   </section>
 
-  <div class="progress-wrap">
-    <div class="progress-head"><span>2027 progress</span><strong id="percent">0%</strong></div>
-    <div class="track"><div id="progress"></div></div>
-  </div>
-
   <footer>
     © 2027–2028 P Humanshu Naidu. Original personal project. All rights reserved.<br />
     The clock keeps moving. Whether you do is apparently still under review.
@@ -99,6 +97,23 @@
   </div>
   <div class="calendar-grid" id="calendarGrid"></div>
   <p class="calendar-note">One day at a time. Try not to waste all seven.</p>
+  <div class="progress-wrap" aria-label="2027 year progress">
+    <div class="progress-head">2027 YEAR PROGRESS</div>
+    <svg class="progress-ring" viewBox="0 0 120 120" role="img" aria-label="Circular year progress">
+      <defs>
+        <linearGradient id="progressGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#c7ff4a"/>
+          <stop offset="55%" stop-color="#78e7b3"/>
+          <stop offset="100%" stop-color="#c7ff4a"/>
+        </linearGradient>
+      </defs>
+      <circle class="progress-ring-track-glow" cx="60" cy="60" r="52"/>
+      <circle class="progress-ring-track" cx="60" cy="60" r="52"/>
+      <circle class="progress-ring-fill" id="progressRing" cx="60" cy="60" r="52"/>
+      <text class="progress-center" id="percent" x="60" y="60">0%</text>
+    </svg>
+    <p class="progress-caption">Every day counts. No excuses.</p>
+  </div>
 </aside>
 </div>
 <script>
@@ -124,7 +139,10 @@
     setFlipNumber('days',String(days).padStart(3,'0'));
     setFlipNumber('hours',pad(hours)); setFlipNumber('minutes',pad(minutes)); setFlipNumber('seconds',pad(seconds));
     const pct = Math.max(0,Math.min(100,((now-start)/(target-start))*100));
-    $('percent').textContent = pct.toFixed(1)+'%'; $('progress').style.width = pct+'%';
+    $('percent').textContent = pct.toFixed(1)+'%';
+    const circumference = 2 * Math.PI * 52;
+    $('progressRing').style.strokeDasharray = circumference;
+    $('progressRing').style.strokeDashoffset = circumference * (1 - pct / 100);
     if(now>=target){ $('quote').textContent='Welcome to 2028. So… did we actually do the work?'; $('explain').textContent='New year, same you? The calendar changed. Your turn.'; }
   }
   const roasts = [
