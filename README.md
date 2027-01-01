@@ -21,7 +21,7 @@ The goal is simple: make every day count and enter 2028 with actual achievements
 
 ##  Live Demo
 
-**Website:** [[Add your deployed Vercel URL here]](https://2028-loading.vercel.app/)
+**Website:** https://2028-loading.vercel.app/
 
 ##  Website Highlights
 
